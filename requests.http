@@ -36,3 +36,67 @@ GET {{host}}/orders
 
 ### 6. Scope.REQUEST
 GET {{host}}/scope-demo
+
+### Рівень 1: некоректні типи
+POST {{host}}/gadgets
+Content-Type: application/json
+
+{
+  "title": "Pro Laptop",
+  "price": "дорого",
+  "cpu": "Intel Core i5",
+  "warrantyMonths": 0,
+  "ramGb": 1
+}
+
+### Рівень 2: пробіли в назві
+POST {{host}}/gadgets
+Content-Type: application/json
+
+{
+  "title": "   Pro Laptop 16   ",
+  "price": 52000,
+  "cpu": "  Intel Core i5  ",
+  "warrantyMonths": 24,
+  "ramGb": 16
+}
+
+### Тест 1 
+POST {{host}}/gadgets
+Content-Type: application/json
+
+{
+  "title": "   Gaming Laptop X   ",
+  "price": 62000,
+  "cpu": "  AMD Ryzen 7  ",
+  "warrantyMonths": 24,
+  "ramGb": 32
+}
+
+### Тест 2
+POST {{host}}/gadgets
+Content-Type: application/json
+
+{
+  "title": "Pro Laptop",
+  "price": 52000,
+  "cpu": "Intel Core i5",
+  "warrantyMonths": 24,
+  "ramGb": 16,
+  "hackerField": "malicious"
+}
+
+### Тест 3
+POST {{host}}/gadgets
+Content-Type: application/json
+
+{
+  "title": "Pro Laptop",
+  "price": "дорого",
+  "cpu": "Intel Core i5",
+  "warrantyMonths": 24,
+  "ramGb": 16
+}
+
+### Тест 4
+GET {{host}}/gadgets?limit=2
